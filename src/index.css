@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-color: #F2F4F7;
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(180, 208, 234, 0.45), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 15%, rgba(242, 207, 168, 0.30), transparent 60%),
+    radial-gradient(45rem 35rem at 40% 110%, rgba(230, 184, 184, 0.25), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass { @apply bg-white/65 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(15,23,42,0.06)] rounded-3xl; }
+  .field { @apply w-full min-w-0 rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 text-base outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-300/60; }
+  .label { @apply mb-1.5 block text-xs font-medium text-mute; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-black; }
+  .btn-soft { @apply btn border border-slate-200/80 bg-white/70 text-ink hover:bg-white; }
+  .chip { @apply rounded-full border border-slate-200/80 bg-white/60 px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-white; }
+}
+
+/* Rayado diagonal para mantenimiento / no disponible */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(55, 65, 81, 0.13) 0, rgba(55, 65, 81, 0.13) 4px, transparent 4px, transparent 9px);
+}
